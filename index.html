@@ -59,9 +59,9 @@ nav.main a{opacity:.85;transition:.2s}nav.main a:hover{opacity:1}
 .hero-spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,72%) var(--my,38%),rgba(255,255,255,.20),transparent 62%);mix-blend-mode:screen;pointer-events:none;transition:background .12s linear}
 .hero-grain{position:absolute;inset:0;opacity:.14;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 #chalk{position:absolute;inset:0;pointer-events:none}
-.hero-in{position:relative;z-index:3;padding:0 0 84px;max-width:580px}
+.hero-in{position:relative;z-index:3;padding:0 0 120px;max-width:680px}
 .eyebrow{font-family:'Oswald',sans-serif;letter-spacing:.34em;font-size:12px;color:#cfcfcf;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,4.6vw,64px);line-height:1.04;font-weight:700;letter-spacing:.01em}
+.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.05;font-weight:700;letter-spacing:.01em;white-space:nowrap}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .line:nth-child(2) i{animation-delay:.14s}
@@ -261,7 +261,7 @@ body{padding-bottom:72px}
   <div class="wrap head-in">
     <a class="logo" href="#top" aria-label="NexaFit home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAADnCAMAAACACYxZAAAA/1BMVEX///////8AAAD///////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAb939WAAAAQHRSTlP9AgDSL05xsJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAp1mRLQAACmRJREFUeNrNnema6yYMhtnh/q94sk1iG4E+CTkOP9o+p63nHVkIrdgFbnn///fdIv5IuMgHvH/qDMkB0PdHHZ7sUy6l1RqVq9baSk7dk+8P955DwqCPwC06kxVrywT4MnRHXKozXbGW5MNp0Hfi6M5YNe+w7aBvyM2dtvbYVtAhVXfqilvsNeg3cnOnr5u0MWE7TDdO0uUOO0HUDmFO30G+r4JQI9DFfXFthK2HDr65r66YWWrHifmLqtGriBT69b9ld8FqDLX7QeabYq9AF3fRalNqN2EO2bmfpHYTOV/I/KGGoS+zG4QNQaF/gtm5rICuFzO7mEbUQ+jmLl91pCBuwJzdD6wig75coZ8rBZJ6AN1+gvll9wDoh6DdjyzagrhVyxHj86/gkloQHBrbhbGWnJNu5VxqVO9FpxR0bDmtpfKwRFWkzB4BDfhJsa0Sv7h57IxBs6YjFhvkJ7bihHFy01HtkB8bKApF7SloxvNvtszsQdY2ovZDaOgZ36OO2yz+SD0ymkz5FnXuwgEnO8FPYWao2xyaNdLVn7QSqB8D6MS75Wes2e5PR+oOOgPa9WUFKTNJcydL8yeujBk9Grryr+lQQBuVBIWr4oeiw0OWNq1jhvNEHVlonUZbiDrOX3EYQ2eZuQuGWt3m4qKhGbe00BL+xlbkoMf2Mgcr6CC1emWuHhPotCLUY7laZj+aMXRQSTfIlLpp1SP601dD0x8wdF03cXtrHnD/o83tNArttdDhSmivZJ79sg1Nfhyh83k6vSvnUKK2h3YGvvRH0IHSsIoG5LjvYepMk9BRDR2/FwEENOTiHCbmWDpzFTh16o7Jx3bZ6VI5w0VAsxFmPpc54/X9Djp9P38AudNb6k49uAACs8afbYYenQlJXIx0evIbN8QIP7L8m/UoFgBRZAPe8NB6zGL5NE/sl1YHRZX4aodVpZiKnyVr2LRJW6pEPIo0Yl+aSDAR0LMMVVYDb8CTLMHUawcFDT3g3TGrqPvfKzYHDYcEpa257ES90JV8KNukWaI2QNAZyvXmxVL0Vk8alhHX1hGLYfPpu7CXsOyyumIbn3ph1V7/xK4yQdOSnj8lNcu+iht2BtP4k5oLJ2rzrooahYIeSPr6BqaBUzqF/pGGjwxBA27TBYJGoX+iiSmh0Je0p6PuHQf9M82EcOPVT3TmZS9tJrxeQSbt6hPoaxUkJh10+oldKNLpa4017XQwdvpqpY55MqDohgOTqf2IlZ63uImauL5pPo7YI+hf6J+unV77KfQPHOKP3UhPg9LQP9I+vaVm1eNXmLeWj4T2/geZt5mWObSRPjejAfMUAGgb5vuQr42lJ/TancIci+EBNU6qmzJvDKzFGVXn0MHCsYuHLKXh2biH5ju2JCmjQ9lqfUOWMIGuxmI2y1bmMIQudi/S23qM+yDXWU56xqzu/BclyLbQ0VqbLYVdSOiwqByVK0OvbcjtSKWzmuYrQLdbMVIQZzPqCc6+LAk7v+2eMxn1xOcbFqzfZzbAGezCKmmqWLhFpnygV9UtSsdI1MJ+70W3mo5u8sZZtfX7Hw5wi8GKblpHe9SkDXTQavRAm/lOVKVmly200nQM5hK59ky9ZsetejRL2xwgaJ2wn6J26pxumSIj2Aph1w90M7TNMLLOjKQ3dNQan5mcn5k3a2G3f+hseAQyVwQuCzv+Qzdj27y5OPLxT6Y2O7+go4nROFBvrr00NSPtCS2zHcgw8+GuTlZFilA/nMxXAh26ILEhQmGnB3SVaDM8jCNhFnmZt1jACZJKUeI3C6HxoOam1A73O9p5Y8ESYVcBdFwYGU+WDustFHBg5qChkSv139VmKewbNHS0oNrc6B7aeHtAMBN2vkFXk/PkbbhoaDzEaYAJc8B5CP288Hq3I2j4WpDC70THhrTYDwv/b2wIDQubM353aJvI9e1jpjG0kbAjB43twO09vjNoXNhxDp0tDF10IDS8p9vMUE+hwR3Y+tTEePwNtZ5jYU+ha9I8nYOGX9/Q85tBN9175KFhYRcpNPjg/iVmHhoeExwIewQNqQZ59zAELTpjCeik34HkuZSJ3y0u2H9SPZJaNcoksbmfj4v0yww6YZPQ2O4emSQYWuI6Hg+X7oll7aTFdFq0H0vnexyeCIXbARvTZKH37WDoW21Hf7pRhCLXIEmg4f3YDv50mz+ij6jnSYq07f3zfJ1Bfu7mXYxI74wgi4hSl/ZgiiPgfvyIKm+jccxqcOGQGFrqMDyi8STRLj5/tbsCAINGVaT8J/Pc65HYSwJC/NRVA4JVGPrUzEey5vHCod8VShOmLv8IFfwwYd8JyiMBmcFfFEsAKaHR/dju/909P10Lcp6AqbbUVYvQ0iqVku3/5L8SYKYanfUQQaMu1EOnbdPHCpMndqGcUa6KPBGl0KjJRiQtqj8tqAeqIp/OGqt2qUVoQEX2fXlkJUpad1/RaVpFQjfNsO817ask4naSVUn3XvZGphR0X9tRVtzXoCcqMpB0oPOKX4UeWZFw7OoNPbSq38YGemhFdtD723EWmrGMoEc3KHXQwbChax36piJBCK1uLuyh1d2VdTC6NYLWd8saQm8LecQ8olGvH324rPSxNhh6qc3ZFvod0XDQa33wluqxUZHdl2KP0MsfnLSG/o9oth/VPThM61Mjiej2WJ28SOHthISXa/oUu4VqnAT99kXCx5+2/WyV8Ubc5UX+n7qfRyxW0N5Qpz9n+mCIcn0S7wzot3rQU3J++Wu1iei7WoSOR1vdjauujivZQ/fni/lgsPlGJK4Icpu+YQvXwxyaulCFvDxqRbGNT0Ty+7D0x8LSb7imndmYQpsGAeqBFNrFm92kUszstH6KZnQR0/jOGqVi20GPP7DqJh+/bgvQflmnJx87dtOvjF8HPf2s9BRaMz6zv5BDCz3/FPYcWnHO7G9bUEIzHx13YU4tttgW0GUyOAN9b1yq2Okw76KAZr+SPvqgdNCqyDJ0zAwy+71xbc1laz1kdromlhmCFin2oj/dEkcMfI5eWUf0ymi88WKebkRlFnWpjlgQZAY6KLbjQnUL2IIQdBDX5vSSjqypQ6GDdDsmouQURWYjsIuFlip2IkqS0WwLotAyxY7Cvrzu5A5G0BJqHTSuzji0ZDtqoAXqrIJm4xkFdPNBxAxCB/x0lEM3kWoIoHHqBHaqU87zmdDCrt4p9HYLmkMHtHNFBl2TXM5S6M/JXE2gmVhwGfrl0LNJEclGbN6fDX3orSjL0JPbeA2hkSgMhj70/BhAe2g7xgXo6QXTJ0KTRgSE1pmNdfWgXWwMunn/VWjGE4Gg2wKxHJq/2BeBLmvMSuhJ2gyAzovMC9CDCh4LDcfcp0DT1ILB4EuhdwabgY5pndkGeks9h14yzybQZOg4hW7JXw5NtVzMoLfmeYF5FbovO06gqw8WcjaA/nzVqPbVrR10s2I2hH5R99CvyMWO2QJ6T93XEZ/QVvqshCbktLF8g5pLs5KyCpr+sR9qunXik0QyYBbHiGNZPYhSI6fkqjTxZQ89+5d7Qb+gS/KWzJpoHAlqmD8Na1ryB8EOjcAJFjoSAAAAAElFTkSuQmCC" alt="NexaFit logo"><b>NEXAFIT</b></a>
     <nav class="main">
-      <a href="#best">BEST SELLERS</a><a href="#all">ALL PRODUCTS</a><a href="#kit">THE KIT</a><a href="#faq">FAQ</a>
+      <a href="#best">BEST SELLERS</a><a href="#all">WEIGHTLIFTING BELTS</a><a href="#all">LIFTING GEAR</a><a href="#kit">THE KIT</a><a href="#faq">FAQ</a>
     </nav>
     <div class="head-btns"><a class="need-help" href="#faq">NEED HELP?</a>
       <button class="icon-btn" id="cartBtn" aria-label="Open cart">
@@ -288,12 +288,11 @@ body{padding-bottom:72px}
 <section class="hero" id="hero" style="padding:0">
   <div class="hero-bg"></div><div class="hero-shade"></div>
   <div class="wrap" style="width:100%"><div class="hero-in">
-    <h1><span class="line"><i>FUEL YOUR</i></span><span class="line"><i>NEXT LEVEL.</i></span></h1>
-    <p class="hero-sub bn">রিস্ট র‍্যাপস, লিফটিং স্ট্র্যাপস, শেকার ও টাওয়েল - এক কিটেই সম্পূর্ণ প্রস্তুতি।</p>
+    <h1><span class="line"><i>FUEL YOUR NEXT LEVEL.</i></span></h1>
+    <p class="hero-sub bn">Push-Pull Kit ৳1,499 - সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</p>
     <div class="hero-ctas" style="margin-top:26px">
-      <button class="btn" data-add="1">SHOP THE KIT</button>
+      <a class="btn" href="#best">SHOP BEST SELLERS</a>
     </div>
-    <p class="hero-cod bn" style="margin:16px 0 0;font-size:14px">Push-Pull Kit ৳1,499 <span style="text-decoration:line-through;color:#9a9a9a">৳1,696</span> <span class="save-badge">SAVE ৳197</span> · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
   </div></div>
 </section>
 
