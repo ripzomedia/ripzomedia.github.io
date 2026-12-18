@@ -213,3 +213,52 @@ header button[aria-label="NexaFit home"] .font-display span{color:#d4d4d8!import
   .hero-scene>div.hero-layer:not(:has(>h1)):not(:has(>img.hero-pushin)),
   .hero-scene .hero-spotlight{display:none}
 }
+
+/* Mobile hero, less text (2026-12-18): on phones the long Bengali
+   subline and the prototype disclaimer are hidden so the hero reads
+   clean - eyebrow, headline, price line with SAVE/COD, and the two
+   buttons only - and the lifter band comes sooner. Desktop keeps
+   every line unchanged. */
+@media (max-width:767px){
+  .hero-scene>div:has(>h1)>p.font-bangla,
+  .hero-scene>div:has(>h1)>p:last-child{display:none}
+  .hero-scene>div:has(>h1){padding:36px 20px 30px}
+  .hero-scene .hero-rule{margin-top:24px}
+  /* Price line now follows the rule directly. */
+  .hero-scene>div:has(>h1)>div:nth-child(5){margin-top:24px}
+  .hero-scene>div:has(>h1)>div:nth-child(6){margin-top:26px}
+}
+
+/* Mobile hero, image only (2026-12-18): on phones the hero is just the
+   animated lifter artwork - no eyebrow, headline, subline, price line,
+   buttons, disclaimer or scroll hint - and the product sections follow
+   directly below it. The slow zoom, chalk dust, film grain and a gentle
+   spotlight drift keep the artwork alive; header, sticky order bar and
+   WhatsApp button are untouched. Desktop hero keeps all its copy. */
+@media (max-width:767px){
+  .hero-scene>div:has(>h1),
+  .hero-scene>div:has(>.scroll-cue),
+  .hero-scene>div:last-child{display:none}
+  /* Taller band so the artwork fills the phone hero on its own. The
+     crop window is centred on the lifter, so the full figure - head,
+     barbell grip and feet - stays in frame. */
+  .hero-scene>div:has(>img.hero-pushin){
+    order:1;
+    height:clamp(360px,108vw,520px);
+  }
+  .hero-scene .hero-pushin{object-position:72% 50%!important}
+  /* Spotlight returns on phones as a slow drift over the artwork
+     (no cursor to follow), instead of the desktop cursor tracking. */
+  .hero-scene .hero-spotlight{
+    display:block;
+    animation:hero-spot-drift 9s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+}
+@keyframes hero-spot-drift{
+  from{transform:translate3d(-2.5%,-1%,0) scale(1.08)}
+  to{transform:translate3d(2.5%,1.5%,0) scale(1.12)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-scene .hero-spotlight{animation:none!important}
+}
