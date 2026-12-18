@@ -262,3 +262,188 @@ header button[aria-label="NexaFit home"] .font-display span{color:#d4d4d8!import
 @media (prefers-reduced-motion:reduce){
   .hero-scene .hero-spotlight{animation:none!important}
 }
+
+/* Gymreapers-style mobile layout (2026-12-19): phones only, desktop
+   untouched. Thin grey marquee, black 60px header with hamburger +
+   search left, centred logo, cart right; full-bleed hero with copy
+   bottom-left and one white button; 4 portrait category tiles; 3-column
+   trust strip; swipe carousels with 2 cards + peek; full-width
+   collection banners with overlay copy; square corners throughout. */
+@media (max-width:767px){
+  main *,header *,footer *{border-radius:0!important}
+  [aria-label="Colour: Black"]>span{border-radius:999px!important}
+  a[aria-label^="Chat on WhatsApp"]{border-radius:999px!important}
+
+  /* Announcement marquee: thin, light grey */
+  .marquee{padding-top:5px;padding-bottom:5px;background:#e9e9e9}
+  .marquee span{font-size:11px}
+
+  /* Header ~60px: hamburger + search left, logo centred, cart right */
+  header>div{position:relative;height:60px;padding:0 8px!important;gap:0}
+  header>div>button[aria-label="Open menu"]{order:1;padding:8px}
+  header>div>div:last-child{display:contents}
+  header button[aria-label="Open search"]{order:2;padding:8px}
+  header button[aria-label^="Open cart"]{order:4;margin-left:auto;padding:8px}
+  header button[aria-label="NexaFit home"]{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;
+  }
+  header img[src*="nexafit-logo"]{width:25px!important;height:33px!important;min-width:25px}
+  header button[aria-label="NexaFit home"] .font-display{font-size:20px!important}
+
+  /* Home section order: hero, category tiles, trust, best sellers,
+     collection banners, kit bundle, support & grip, then the rest */
+  main:has(>.hero-scene){display:flex;flex-direction:column}
+  main:has(>.hero-scene)>section:nth-child(1){order:1}
+  main:has(>.hero-scene)>section:nth-child(4){order:2}
+  main:has(>.hero-scene)>section:nth-child(2){order:3}
+  main:has(>.hero-scene)>section:nth-child(3){order:4}
+  main:has(>.hero-scene)>section:nth-child(7){order:5}
+  main:has(>.hero-scene)>section:nth-child(5){order:6}
+  main:has(>.hero-scene)>section:nth-child(6){order:7}
+  main:has(>.hero-scene)>section:nth-child(n+8){order:8}
+
+  /* Hero: full-bleed tall artwork, copy bottom-left over gradient */
+  .hero-scene{display:block;position:relative;height:55svh;min-height:425px;max-height:560px}
+  .hero-scene>div:has(>img.hero-pushin){
+    position:absolute;inset:0;height:100%;width:100%;
+  }
+  .hero-scene>div:has(>img.hero-pushin)::after{display:none}
+  .hero-scene .hero-pushin{object-fit:cover!important;object-position:68% 28%!important;padding:0}
+  .hero-scene>div.hero-layer:not(:has(>h1)):not(:has(>img.hero-pushin)){display:none}
+  .hero-scene>div:has(>h1){
+    display:flex;position:absolute;left:0;right:0;bottom:0;z-index:10;
+    min-height:0;justify-content:flex-end;padding:72px 16px 18px;
+    background:linear-gradient(to top,rgba(0,0,0,.9) 34%,rgba(0,0,0,.38) 68%,transparent);
+  }
+  .hero-scene>div:has(>h1)>p:first-child,
+  .hero-scene .hero-rule,
+  .hero-scene>div:has(>h1)>div:nth-child(5),
+  .hero-scene>div:has(>h1)>p:last-child,
+  .hero-scene>div:has(>.scroll-cue),
+  .hero-scene>div:last-child{display:none}
+  .hero-scene h1{font-size:33px;line-height:.98;margin-top:0;letter-spacing:.01em;width:100%}
+  .hero-scene>div:has(>h1)>p.font-bangla{
+    display:block;margin-top:9px;width:100%;max-width:300px;font-size:0;color:#e4e4e7;
+  }
+  .hero-scene>div:has(>h1)>p.font-bangla::after{
+    content:"রিস্ট র‍্যাপস, স্ট্র্যাপস, শেকার ও টাওয়েল - সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।";
+    font-size:13.5px;line-height:1.55;
+  }
+  .hero-scene>div:has(>h1)>div:nth-child(6){
+    margin-top:15px;flex-direction:row;align-items:flex-start;gap:10px;
+  }
+  .hero-scene>div:has(>h1)>div:nth-child(6) button{
+    width:auto;max-width:100%;padding:13px 18px;font-size:12px;letter-spacing:.12em;text-align:center;
+  }
+  .hero-scene>div:has(>h1)>div:nth-child(6) button:nth-child(2){display:none}
+
+  /* Category tiles: 4 narrow portrait tiles, full width, tiny gaps */
+  main:has(>.hero-scene)>section:nth-child(4){padding:0;background:#000}
+  main:has(>.hero-scene)>section:nth-child(4)>div{max-width:none;padding:0}
+  main:has(>.hero-scene)>section:nth-child(4)>div>div:first-child{display:none}
+  main:has(>.hero-scene)>section:nth-child(4) .grid{
+    grid-template-columns:repeat(4,1fr);gap:3px;margin-top:0;background:#000;
+  }
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(4),
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(6){display:none}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button{aspect-ratio:3/4.7;height:100%}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>div{height:100%;aspect-ratio:auto}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button img{height:100%;object-fit:cover}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>span{padding:26px 7px 8px}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>span>span:nth-child(2),
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>span>span:nth-child(3){display:none}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>span>span:first-child{font-size:0;line-height:1.15}
+  main:has(>.hero-scene)>section:nth-child(4) .grid button>span>span:first-child::after{
+    font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  }
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(1) button>span>span:first-child::after{content:"Kits"}
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(2) button>span>span:first-child::after{content:"Support"}
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(3) button>span>span:first-child::after{content:"Grip"}
+  main:has(>.hero-scene)>section:nth-child(4) .grid>div:nth-child(5) button>span>span:first-child::after{content:"Gear"}
+
+  /* Trust strip: 3 columns with dividers, icon + tiny text */
+  main:has(>.hero-scene)>section:nth-child(2)>div{
+    grid-template-columns:repeat(3,1fr);gap:0;padding:16px 4px;
+  }
+  main:has(>.hero-scene)>section:nth-child(2)>div>div:nth-child(3){display:none}
+  main:has(>.hero-scene)>section:nth-child(2)>div>div{
+    padding:0 9px;text-align:center;
+  }
+  main:has(>.hero-scene)>section:nth-child(2)>div>div+div{border-left:1px solid #27272a}
+  main:has(>.hero-scene)>section:nth-child(2)>div>div::before{
+    content:"";display:block;height:20px;margin-bottom:7px;
+    background-position:center;background-repeat:no-repeat;background-size:20px 20px;
+  }
+  main:has(>.hero-scene)>section:nth-child(2)>div>div:nth-child(1)::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8'%3E%3Crect x='2' y='6' width='20' height='12'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3C/svg%3E");
+  }
+  main:has(>.hero-scene)>section:nth-child(2)>div>div:nth-child(2)::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath d='M2 7h11v9H2zM13 10h5l3 3v3h-8'/%3E%3Ccircle cx='6.5' cy='18' r='1.8'/%3E%3Ccircle cx='17' cy='18' r='1.8'/%3E%3C/svg%3E");
+  }
+  main:has(>.hero-scene)>section:nth-child(2)>div>div:nth-child(4)::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath d='M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  }
+  main:has(>.hero-scene)>section:nth-child(2) p:first-child{font-size:10px;letter-spacing:.06em;line-height:1.35}
+  main:has(>.hero-scene)>section:nth-child(2) p:last-child{font-size:10.5px;line-height:1.45;margin-top:4px}
+
+  /* Product sections: heading left, View all right, swipe carousel */
+  main:has(>.hero-scene)>section:nth-child(3),
+  main:has(>.hero-scene)>section:nth-child(6){padding:30px 0 14px}
+  main:has(>.hero-scene)>section:nth-child(3)>div,
+  main:has(>.hero-scene)>section:nth-child(6)>div{max-width:none;padding:0}
+  main:has(>.hero-scene)>section:nth-child(3) .flex.items-end,
+  main:has(>.hero-scene)>section:nth-child(6) .flex.items-end{padding:0 16px;align-items:center}
+  main:has(>.hero-scene)>section:nth-child(3) h2,
+  main:has(>.hero-scene)>section:nth-child(6) h2{font-size:25px;line-height:1.02}
+  main:has(>.hero-scene)>section:nth-child(3) .flex.items-end>button,
+  main:has(>.hero-scene)>section:nth-child(6) .flex.items-end>button{font-size:12px;gap:6px}
+  main:has(>.hero-scene)>section:nth-child(3) .flex.items-end>button>span,
+  main:has(>.hero-scene)>section:nth-child(6) .flex.items-end>button>span{width:24px;height:24px}
+  .carousel-track{gap:10px!important;margin:0!important;padding:0 16px 2px!important;scroll-padding-left:16px}
+  .carousel-track>div{width:44%!important}
+  .carousel-track+div{display:none}
+  main:has(>.hero-scene)>section:nth-child(3)>div>div:last-child,
+  main:has(>.hero-scene)>section:nth-child(6)>div>div:last-child{margin-top:16px}
+  .carousel-track article{transform:none!important}
+  .carousel-track article>div:first-child>button:last-child{
+    left:8px;right:8px;bottom:8px;padding:8px 4px;font-size:11px;letter-spacing:.1em;
+  }
+  .carousel-track article>div:first-child>span span{font-size:9px;padding:3px 6px}
+  .carousel-track article>div:last-child{padding-top:10px}
+  .carousel-track article>div:last-child>button{font-size:13px;font-weight:600;line-height:1.3}
+  .carousel-track article>div:last-child>p{font-size:11px}
+  .carousel-track article>div:last-child>div>span:first-child{font-size:15px;font-weight:800;color:#09090b}
+  .carousel-track article>div:last-child>div>span:last-child{font-size:12.5px}
+
+  /* Collection banners: full-width image, copy bottom-left, white button */
+  main:has(>.hero-scene)>section:nth-child(7)>div>div{
+    display:block;position:relative;padding:0;max-width:none;
+  }
+  main:has(>.hero-scene)>section:nth-child(7)>div>div>div:first-child{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;padding:56px 16px 16px;
+    background:linear-gradient(to top,rgba(0,0,0,.92) 45%,transparent);
+  }
+  main:has(>.hero-scene)>section:nth-child(7) h2{font-size:30px;color:#fff!important}
+  main:has(>.hero-scene)>section:nth-child(7) p{font-size:13px;color:#e4e4e7!important;margin-top:6px;max-width:30ch}
+  main:has(>.hero-scene)>section:nth-child(7)>div>div>div:first-child button{
+    margin-top:13px;padding:11px 18px;font-size:12px;letter-spacing:.12em;
+    background:#fff!important;color:#09090b!important;
+  }
+  main:has(>.hero-scene)>section:nth-child(7)>div>div>div:last-child button{width:100%}
+  main:has(>.hero-scene)>section:nth-child(7)>div>div>div:last-child button>div{
+    height:300px;aspect-ratio:auto;
+  }
+  main:has(>.hero-scene)>section:nth-child(7)>div>div>div:last-child img{
+    height:100%;width:100%;object-fit:cover;
+  }
+
+  /* Remaining sections: tighter mobile rhythm */
+  main:has(>.hero-scene)>section:nth-child(5){padding:34px 0}
+  main:has(>.hero-scene)>section:nth-child(5) h2{font-size:34px}
+  main:has(>.hero-scene)>section:nth-child(n+8){padding-top:36px;padding-bottom:36px}
+  main:has(>.hero-scene)>section:nth-child(n+8) h2{font-size:28px;line-height:1.05}
+
+  /* Footer single column, clear of the sticky order bar */
+  footer>div{grid-template-columns:1fr;gap:30px;padding:38px 16px 128px}
+  a[aria-label^="Chat on WhatsApp"]{width:46px;height:46px;right:12px}
+}
