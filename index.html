@@ -52,23 +52,23 @@ nav.main a{opacity:.85;transition:.2s}nav.main a:hover{opacity:1}
 .mobile-menu .mm-contact{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .mobile-menu .mm-contact a{border:1px solid #333;border-radius:999px;padding:8px 16px;font-size:12px}
 /* hero */
-.hero{position:relative;background:#000;color:#fff;min-height:92svh;display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:-4%;background:url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1800&q=80&auto=format&fit=crop') center 30%/cover;filter:grayscale(1) contrast(1.12) brightness(.62);animation:zoom 22s ease-in-out infinite alternate;will-change:transform}
+.hero{position:relative;background:#0a0a0a;color:#fff;min-height:calc(100svh - 104px);display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('hero.webp') center/cover no-repeat}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.12) 78%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 40%)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,transparent 55%)}
 .hero-spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,72%) var(--my,38%),rgba(255,255,255,.20),transparent 62%);mix-blend-mode:screen;pointer-events:none;transition:background .12s linear}
 .hero-grain{position:absolute;inset:0;opacity:.14;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 #chalk{position:absolute;inset:0;pointer-events:none}
-.hero-in{position:relative;z-index:3;padding:90px 0 110px;max-width:660px}
+.hero-in{position:relative;z-index:3;padding:0 0 84px;max-width:580px}
 .eyebrow{font-family:'Oswald',sans-serif;letter-spacing:.34em;font-size:12px;color:#cfcfcf;margin-bottom:18px}
-.hero h1{font-size:clamp(52px,9vw,104px);line-height:.96;font-weight:700}
+.hero h1{font-size:clamp(40px,4.6vw,64px);line-height:1.04;font-weight:700;letter-spacing:.01em}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .line:nth-child(2) i{animation-delay:.14s}
 @keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
 .hero-rule{width:74px;height:3px;background:#fff;margin:26px 0;transform-origin:left;animation:rule 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-sub{font-size:18px;line-height:1.65;color:#e6e6e6;max-width:520px}
+.hero-sub{font-size:16px;line-height:1.6;color:#e6e6e6;max-width:440px;margin-top:16px}
 .hero-price{display:flex;align-items:center;gap:14px;margin:28px 0 6px;flex-wrap:wrap}
 .hero-price .kit-name{font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:14px;color:#cfcfcf;width:100%}
 .hero-price .now{font-family:'Oswald',sans-serif;font-size:40px;font-weight:600}
@@ -251,6 +251,8 @@ body{padding-bottom:72px}
 .sec-head{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:760px){.hero{min-height:78svh}.hero-bg{background-position:72% center}.hero-shade{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 55%,transparent 80%)}.hero-in{padding-bottom:56px}}
+.need-help{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;color:#fff;text-decoration:none;margin-right:18px}@media(max-width:760px){.need-help{display:none}}
 </style>
 </head>
 <body>
@@ -261,7 +263,7 @@ body{padding-bottom:72px}
     <nav class="main">
       <a href="#best">BEST SELLERS</a><a href="#all">ALL PRODUCTS</a><a href="#kit">THE KIT</a><a href="#faq">FAQ</a>
     </nav>
-    <div class="head-btns">
+    <div class="head-btns"><a class="need-help" href="#faq">NEED HELP?</a>
       <button class="icon-btn" id="cartBtn" aria-label="Open cart">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
         <span class="cart-count" id="cartCount">0</span>
@@ -284,24 +286,15 @@ body{padding-bottom:72px}
 
 <main id="top">
 <section class="hero" id="hero" style="padding:0">
-  <div class="hero-bg"></div><div class="hero-shade"></div><div class="hero-spot"></div>
-  <canvas id="chalk"></canvas><div class="hero-grain"></div>
+  <div class="hero-bg"></div><div class="hero-shade"></div>
   <div class="wrap" style="width:100%"><div class="hero-in">
-    <div class="eyebrow">NEXAFIT - PREMIUM GYM ACCESSORIES</div>
     <h1><span class="line"><i>FUEL YOUR</i></span><span class="line"><i>NEXT LEVEL.</i></span></h1>
-    <div class="hero-rule"></div>
-    <p class="hero-sub bn">প্রতিটি রেপের জন্য তৈরি প্রিমিয়াম জিম গিয়ার। রিস্ট র‍্যাপস, লিফটিং স্ট্র্যাপস, শেকার ও টাওয়েল - এক কিটেই সম্পূর্ণ প্রস্তুতি।</p>
-    <div class="hero-price">
-      <span class="kit-name">PUSH-PULL KIT</span>
-      <span class="now">৳1,499</span><span class="was">৳1,696</span><span class="save-badge">SAVE ৳197</span>
+    <p class="hero-sub bn">রিস্ট র‍্যাপস, লিফটিং স্ট্র্যাপস, শেকার ও টাওয়েল - এক কিটেই সম্পূর্ণ প্রস্তুতি।</p>
+    <div class="hero-ctas" style="margin-top:26px">
+      <button class="btn" data-add="1">SHOP THE KIT</button>
     </div>
-    <p class="hero-cod bn">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
-    <div class="hero-ctas">
-      <button class="btn" data-add="1">SHOP THE KIT - ৳1,499</button>
-      <a class="btn ghost" href="#best">BEST SELLERS</a>
-    </div>
+    <p class="hero-cod bn" style="margin:16px 0 0;font-size:14px">Push-Pull Kit ৳1,499 <span style="text-decoration:line-through;color:#9a9a9a">৳1,696</span> <span class="save-badge">SAVE ৳197</span> · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
   </div></div>
-  <div class="scroll-hint">SCROLL</div>
 </section>
 
 <div class="trust"><div class="wrap trust-in">
