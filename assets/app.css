@@ -117,3 +117,99 @@ header button[aria-label="NexaFit home"] .font-display span{color:#d4d4d8!import
   /* Phone: scroll cue would sit over the raised disclaimer text. */
   .hero-scene div:has(>.scroll-cue){display:none}
 }
+
+/* Mobile hero stacked clean (2026-12-18): on phones the artwork no
+   longer sits behind the copy. Eyebrow, headline, Bengali subline,
+   price line and both buttons stack on plain black, fully readable,
+   and the lifter gets its own band below the copy block - full figure
+   head to feet, faded into the black at the top and bottom edges.
+   Desktop layout is untouched. */
+@media (max-width:767px){
+  .hero-scene{display:flex;flex-direction:column;background:#000}
+  /* Copy block first, on solid black with nothing behind the text. */
+  .hero-scene>div:has(>h1){
+    order:1;
+    min-height:0;
+    justify-content:flex-start;
+    padding:34px 20px 30px;
+    transform:none!important;
+    background:#000;
+  }
+  .hero-scene>div:has(>h1)>p:first-child{
+    font-size:10.5px;
+    letter-spacing:.22em;
+    line-height:1.6;
+    color:#e4e4e7;
+  }
+  .hero-scene h1{
+    font-size:clamp(44px,13.8vw,60px);
+    line-height:.95;
+    margin-top:14px;
+    max-width:100%;
+  }
+  .hero-scene .hero-rule{margin-top:22px}
+  .hero-scene>div:has(>h1)>p.font-bangla{
+    margin-top:18px;
+    max-width:34ch;
+    font-size:15.5px;
+    line-height:1.7;
+    color:#e4e4e7;
+  }
+  /* Price line: kit price, compare price, SAVE badge, COD note. */
+  .hero-scene>div:has(>h1)>div:nth-child(5){
+    margin-top:22px;
+    row-gap:8px;
+  }
+  /* Buttons full width, stacked - clean tap targets, no ragged edges. */
+  .hero-scene>div:has(>h1)>div:nth-child(6){
+    margin-top:24px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  .hero-scene>div:has(>h1)>div:nth-child(6) button{
+    width:100%;
+    max-width:100%;
+    padding-top:17px;
+    padding-bottom:17px;
+    text-align:center;
+  }
+  .hero-scene>div:has(>h1)>p:last-child{
+    margin-top:16px;
+    line-height:1.65;
+    color:#a1a1aa;
+  }
+  /* Lifter band below the copy: its own area, no text over it. The
+     wide artwork is cropped from the sides only, so the full figure -
+     head, barbell, feet - stays in frame, zoomed out. */
+  .hero-scene>div:has(>img.hero-pushin){
+    order:2;
+    position:relative;
+    inset:auto;
+    flex:none;
+    width:100%;
+    height:clamp(248px,74vw,330px);
+    overflow:hidden;
+    transform:none!important;
+    background:#000;
+  }
+  .hero-scene>div:has(>img.hero-pushin)::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(to bottom,#000 0%,transparent 14%,transparent 84%,#000 100%);
+  }
+  .hero-scene .hero-pushin{
+    width:100%;
+    height:100%;
+    padding:0;
+    object-fit:cover!important;
+    object-position:67% 50%!important;
+    opacity:1;
+  }
+  /* The desktop overlay gradients and cursor spotlight have nothing
+     to shade on mobile now that copy and artwork are separate. */
+  .hero-scene>div.hero-layer:not(:has(>h1)):not(:has(>img.hero-pushin)),
+  .hero-scene .hero-spotlight{display:none}
+}
